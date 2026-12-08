@@ -1,4 +1,12 @@
-const upcoming = [
+type Talk = {
+  date: string;
+  event: string;
+  title: string;
+  format: string;
+  href?: string;
+};
+
+const upcoming: Talk[] = [
   {
     date: "January 2027",
     event: "ISACA Melbourne",
@@ -7,22 +15,36 @@ const upcoming = [
   },
 ];
 
-const recent = [
+const recent: Talk[] = [
   {
     date: "November 5, 2026",
     event: "ISACA Silicon Valley",
     title: "The Board Is Asking About AI. Here's What to Tell Them",
-    format: "Virtual · with Gokhan Polat",
+    format: "Virtual",
+    href: "https://events.isacasiliconvalley.org/event/isaca-silicon-valley-november-2026-webinar/1792992837546",
   },
 ];
 
-function TalkList({ talks }: { talks: typeof upcoming }) {
+function TalkList({ talks }: { talks: Talk[] }) {
   return (
     <div className="mt-6 space-y-6">
       {talks.map((talk) => (
         <div key={talk.title} className="border-l-2 border-gold pl-5">
           <p className="text-sm font-semibold uppercase tracking-wide text-gold">{talk.date}</p>
-          <h3 className="mt-1 text-lg font-semibold">{talk.event}</h3>
+          <h3 className="mt-1 text-lg font-semibold">
+            {talk.href ? (
+              <a
+                href={talk.href}
+                target="_blank"
+                rel="noreferrer"
+                className="underline-offset-2 hover:text-gold hover:underline"
+              >
+                {talk.event} &rarr;
+              </a>
+            ) : (
+              talk.event
+            )}
+          </h3>
           <p className="mt-1 leading-relaxed text-muted-foreground">&ldquo;{talk.title}&rdquo;</p>
           <p className="mt-1 text-sm text-muted-foreground">{talk.format}</p>
         </div>

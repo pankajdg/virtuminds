@@ -6,7 +6,7 @@ const blocks: { title: string; body: ReactNode }[] = [
     title: "Built it before advising on it",
     body: (
       <>
-        I&apos;m Pankaj Gupta. I spent 11+ years running enterprise platform and compliance
+        I&apos;m Pankaj Gupta. I spent 11 years running enterprise platform and compliance
         programs at Cisco, then 7 years advising Intuit&apos;s leadership at the executive level.
         I&apos;m Strategic Advisor to{" "}
         <a

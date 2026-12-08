@@ -63,6 +63,29 @@ export function buildConfirmEmail(token: string) {
   };
 }
 
+export function buildWelcomeEmail(record: NewsletterRecord) {
+  return {
+    subject: "You're in — short notes on AI governance for boards",
+    text: [
+      "Thanks for confirming. You'll get short notes on AI governance for boards —",
+      "what directors are being asked, and what evidence actually answers it.",
+      "",
+      "Two places to start:",
+      "The seven questions every director should ask about AI (PDF):",
+      `${SITE_URL}/seven-questions-every-director-should-ask-about-ai.pdf`,
+      "The 10-question AI exposure check (about 5 minutes):",
+      `${SITE_URL}/check`,
+      "",
+      "Unsubscribe anytime:",
+      `${SITE_URL}/.netlify/functions/newsletter?unsubscribe=${record.token}`,
+      "",
+      "Pankaj Gupta",
+      "Virtuminds",
+      "virtumindsadvisory.com",
+    ].join("\n"),
+  };
+}
+
 async function sendMail(to: string, subject: string, text: string) {
   const smtpUser = process.env.ZOHO_SMTP_USER;
   const smtpPass = process.env.ZOHO_SMTP_PASS;
@@ -163,7 +186,16 @@ async function handleGet(event: HandlerEvent) {
     if (!/^[0-9a-f]{48}$/.test(params.confirm)) return redirect("/newsletter/invalid");
     const found = await findByToken(params.confirm);
     if (!found) return redirect("/newsletter/invalid");
+    const alreadyConfirmed = found.record.status === "confirmed";
     await found.store.setJSON(found.key, { ...found.record, status: "confirmed" });
+    if (!alreadyConfirmed) {
+      try {
+        const welcome = buildWelcomeEmail(found.record);
+        await sendMail(found.record.email, welcome.subject, welcome.text);
+      } catch (err) {
+        console.error("newsletter: welcome email failed", err);
+      }
+    }
     return redirect("/newsletter/confirmed");
   }
 

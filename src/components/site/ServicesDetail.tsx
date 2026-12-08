@@ -1,4 +1,5 @@
 import { ClipboardCheck, Users, Briefcase } from "lucide-react";
+import { INTRODUCTORY_CONVERSATION_URL } from "@/lib/site";
 
 const services = [
   {
@@ -130,6 +131,16 @@ export function ServicesDetail() {
                   {service.related.text} &rarr;
                 </a>
               </p>
+              <div className="mt-6">
+                <a
+                  href={INTRODUCTORY_CONVERSATION_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
+                >
+                  Book a 30-minute conversation
+                </a>
+              </div>
             </article>
           ))}
         </div>

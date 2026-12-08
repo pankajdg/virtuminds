@@ -11,7 +11,7 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "AI Governance Readiness Briefing, Board and Executive Advisory, and AI Risk Due Diligence for mid-market companies and PE portfolio companies. Fixed-scope, vendor-independent.",
+          "AI Governance Readiness Briefing, Board and Executive Advisory, and AI Risk Due Diligence for mid-market companies and PE portfolio companies. Fixed-scope.",
       },
       { property: "og:title", content: "Services — Virtuminds" },
       {

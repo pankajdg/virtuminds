@@ -11,3 +11,15 @@
   from = "/*"
   to = "/.netlify/functions/server"
   status = 200
+
+# Security headers. frame-ancestors only in CSP: a full script policy would
+# need 'unsafe-inline' for SSR hydration, which adds little; this still
+# blocks clickjacking/embedding outright.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "frame-ancestors 'none'"

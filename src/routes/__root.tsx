@@ -15,19 +15,28 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-navy-deep px-4 text-navy-foreground">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          Virtuminds Advisory
         </p>
-        <div className="mt-6">
+        <h1 className="mt-4 text-7xl font-bold">404</h1>
+        <h2 className="mt-4 text-xl font-semibold">This page isn&rsquo;t on the inventory.</h2>
+        <p className="mt-2 text-sm leading-relaxed text-navy-foreground/75">
+          The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
           >
-            Go home
+            Go to the homepage
+          </Link>
+          <Link
+            to="/check"
+            className="inline-flex items-center justify-center rounded-md border border-gold px-5 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-gold-foreground"
+          >
+            Take the AI exposure check
           </Link>
         </div>
       </div>

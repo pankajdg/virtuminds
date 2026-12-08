@@ -7,7 +7,7 @@ const records = [
   {
     image: compliance,
     headline: "A regulatory program, on deadline",
-    result: "$150M program, zero missed deadlines",
+    result: "~$150M program, zero missed deadlines",
     did: "I advised Intuit's leadership on its Money Transmission License program, centralizing reporting across Payments, Payroll, Invoicing and QuickBooks.",
     lesson:
       "Regulators will expect AI oversight to be evidenced the same way, across every business unit.",

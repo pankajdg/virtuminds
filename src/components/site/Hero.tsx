@@ -31,20 +31,40 @@ export function Hero() {
           <div className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-gold">
             AI Strategy & Governance · Cybersecurity & Risk Advisory
           </div>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href={INTRODUCTORY_CONVERSATION_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md bg-gold px-6 py-3.5 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
-            >
-              Book a 30-minute conversation
-            </a>
+          <div className="mt-9 grid max-w-2xl gap-4 sm:grid-cols-2">
+            <div className="flex flex-col rounded-lg bg-white/5 p-5 ring-1 ring-white/15">
+              <h2 className="text-base font-semibold">Not sure where you stand?</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-navy-foreground/75">
+                Take the 10-question AI exposure check (about 5 minutes) and see which parts of
+                your AI use you could evidence &mdash; and which you couldn&rsquo;t.
+              </p>
+              <a
+                href="/check"
+                className="mt-4 inline-flex justify-center rounded-md border border-gold px-5 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-gold-foreground"
+              >
+                Start the check
+              </a>
+            </div>
+            <div className="flex flex-col rounded-lg bg-white/5 p-5 ring-1 ring-white/15">
+              <h2 className="text-base font-semibold">Ready to talk it through?</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-navy-foreground/75">
+                Book a 30-minute conversation. No pitch &mdash; if I&rsquo;m not the right help,
+                I&rsquo;ll say so.
+              </p>
+              <a
+                href={INTRODUCTORY_CONVERSATION_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex justify-center rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
+              >
+                Book a 30-minute conversation
+              </a>
+            </div>
           </div>
-          <p className="mt-4 text-sm text-navy-foreground/70">
-            Not ready to talk?{" "}
+          <p className="mt-5 text-sm text-navy-foreground/70">
+            Prefer to read first?{" "}
             <a href="/insights" className="font-medium text-gold underline underline-offset-2 hover:opacity-90">
-              Read the seven questions every director should ask about AI &rarr;
+              The seven questions every director should ask about AI &rarr;
             </a>
           </p>
         </div>

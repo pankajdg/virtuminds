@@ -54,6 +54,25 @@ export function buildContactEmail(m: ContactMessage) {
   };
 }
 
+export function buildAutoReplyEmail(m: ContactMessage) {
+  const firstName = m.name.split(" ")[0];
+  return {
+    subject: "Thanks for getting in touch — Virtuminds",
+    text: [
+      `Hi ${firstName},`,
+      "",
+      `Thanks for your message about ${m.interest}. I've received it and I'll reply within 1 to 2 business days.`,
+      "",
+      "If you'd rather talk sooner, you can book a 30-minute conversation here:",
+      "https://calendly.com/pankajdgv/introductory-conversation-virtuminds",
+      "",
+      "Pankaj Gupta",
+      "Virtuminds",
+      "virtumindsadvisory.com",
+    ].join("\n"),
+  };
+}
+
 async function handlePost(event: HandlerEvent) {
   let body: unknown;
   try {
@@ -108,6 +127,18 @@ async function handlePost(event: HandlerEvent) {
         text: mail.text,
       });
       emailSent = true;
+      try {
+        const reply = buildAutoReplyEmail(record);
+        await transporter.sendMail({
+          from: smtpUser,
+          to: email,
+          replyTo: "hello@virtumindsadvisory.com",
+          subject: reply.subject,
+          text: reply.text,
+        });
+      } catch (err) {
+        console.error("contact: auto-reply failed", err);
+      }
     } catch (err) {
       console.error("contact: email send failed", err);
     }
