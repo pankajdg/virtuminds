@@ -1,7 +1,7 @@
 import compliance from "@/assets/case-compliance-hires.webp";
-import datacenter from "@/assets/case-datacenter-hires.webp";
-import soc from "@/assets/case-soc-hires.webp";
-import tower from "@/assets/case-tower-hires.webp";
+import datacenter from "@/assets/case-datacenter-warm.webp";
+import soc from "@/assets/case-soc-warm.webp";
+import tower from "@/assets/case-tower-warm.webp";
 
 const records = [
   {
@@ -58,7 +58,7 @@ export function TrackRecord({ framingLine }: { framingLine?: string }) {
                   loading="lazy"
                   className="h-72 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent p-7 text-navy-foreground">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep/85 via-navy-deep/10 to-transparent p-7 text-navy-foreground">
                   <h3 className="text-lg font-semibold">{record.headline}</h3>
                   <p className="mt-1 font-display text-xl font-bold text-gold sm:text-2xl">
                     {record.result}
