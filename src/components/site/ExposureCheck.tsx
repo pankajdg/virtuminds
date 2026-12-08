@@ -1,104 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
-import { INTRODUCTORY_CONVERSATION_URL } from "@/lib/site";
-
-type Status = "Confirmed" | "Inferred" | "Unknown";
-
-const OPTIONS: { label: string; status: Status }[] = [
-  { label: "Yes, I could show it today", status: "Confirmed" },
-  { label: "I believe so, but I could not show it", status: "Inferred" },
-  { label: "No, or I don't know", status: "Unknown" },
-];
-
-const QUESTIONS: { area: string; question: string; nextStep: string }[] = [
-  {
-    area: "Inventory",
-    question:
-      "Could you show a current list of every AI tool in use at your company, including ones nobody approved?",
-    nextStep:
-      "Start an inventory from three sources: expense reports and card statements, browser-extension and software logs, and a short survey of team leads.",
-  },
-  {
-    area: "Ownership",
-    question:
-      "For each AI use in the business, can you name who approved it and who can switch it off?",
-    nextStep:
-      "For each AI use, record an owner, someone who validates it, and who can shut it down. Start with anything customer-facing.",
-  },
-  {
-    area: "Data paths",
-    question:
-      "Do you know which kinds of company data (customer information, IP, source code) can reach outside AI tools, and by what routes?",
-    nextStep:
-      "Map each sensitive data type against the routes it could take, starting with browser extensions and AI features inside software you already use.",
-  },
-  {
-    area: "Vendor contracts",
-    question:
-      "Have the contracts for your AI-enabled vendors been checked for how they handle your data, including retention and use for training their models?",
-    nextStep:
-      "Pull those contracts and check retention, model-training and sub-processor terms. List the gaps and decide what to renegotiate.",
-  },
-  {
-    area: "Policy in practice",
-    question:
-      "Is there a written AI policy that employees have been told about and that someone checks against actual use?",
-    nextStep:
-      "Confirm the policy has been communicated and that someone reviews exceptions. A policy nobody checks is not a control.",
-  },
-  {
-    area: "AI agents",
-    question:
-      "Do you know which AI agents (tools that take actions, not just answer questions) are connected to company systems, and what each is allowed to do?",
-    nextStep:
-      "List every agent connected to company systems, who authorized it, and what it can access and do.",
-  },
-  {
-    area: "Incidents",
-    question:
-      "Does your incident plan cover AI-specific failures, such as wrong outputs at scale or data exposure, and has it been tested in the last 12 months?",
-    nextStep:
-      "Add AI failures to the incident plan and run a tabletop exercise with the people who would handle one.",
-  },
-  {
-    area: "Board reporting",
-    question:
-      "Does the board receive regular reporting on AI use and risk that is based on evidence, not only on management's summary?",
-    nextStep:
-      "Ask management for a short evidence-based AI report at least twice a year: inventory, incidents and open risks.",
-  },
-  {
-    area: "Spend",
-    question:
-      "Could you show what the company spends on AI tools, including subscriptions bought outside IT, and what it gets for that spend?",
-    nextStep:
-      "Pull AI-related spend from expense reports and cards, including subscriptions bought outside IT, and tie each one to an owner.",
-  },
-  {
-    area: "Evidence",
-    question:
-      "If a regulator, auditor or plaintiff asked tomorrow how you oversee AI, could you hand over documents or records, not just say you have a policy?",
-    nextStep:
-      "Pick one AI use and try to assemble the records a regulator would ask for. The gaps you hit show what to fix first.",
-  },
-];
-
-const RESULTS: Record<1 | 2 | 3, { headline: string; text: string }> = {
-  1: {
-    headline: "Mostly unknown: start with visibility",
-    text: "On at least half of these, nobody could say. That is common, and it is the right place to start: you cannot govern what you cannot see. The first step is an honest inventory of the AI in use.",
-  },
-  2: {
-    headline: "Mostly believed, not shown",
-    text: "You have a view on most of these, but could not show it to a regulator, an auditor or a board. The next step is turning what you believe into evidence, starting with data paths and vendor contracts.",
-  },
-  3: {
-    headline: "Mostly confirmed: ahead of most",
-    text: "You can show most of what a board would be asked. The next test is whether the evidence is current and whether anyone independent has checked it.",
-  },
-};
-
-// Priority order for "your first three steps" (1-based question numbers).
-const STEP_ORDER = [1, 3, 6, 2, 10, 4, 7, 5, 8, 9];
+import { useEffect, useState } from "react";
+import {
+  CHECK_OPTIONS,
+  CHECK_QUESTIONS,
+  type CheckStatus,
+} from "@/lib/check-data";
+import { CheckResult } from "@/components/site/CheckResult";
 
 const ROLES = [
   "Board director",
@@ -111,6 +17,7 @@ const ROLES = [
 const COMPANY_SIZES = ["Under 250", "250 to 1,000", "1,000 to 5,000", "Over 5,000"];
 
 const STORAGE_KEY = "virtuminds-check-v1";
+const SUBMIT_URL = "/.netlify/functions/check";
 
 type Details = {
   name: string;
@@ -123,16 +30,20 @@ type Details = {
 type SavedState = {
   screen: "intro" | "q" | "details" | "result";
   qi: number;
-  answers: (Status | null)[];
+  answers: (CheckStatus | null)[];
   details: Details;
+  emailState: "idle" | "sent" | "failed";
+  token: string;
 };
 
 function emptyState(): SavedState {
   return {
     screen: "intro",
     qi: 0,
-    answers: Array<Status | null>(QUESTIONS.length).fill(null),
+    answers: Array<CheckStatus | null>(CHECK_QUESTIONS.length).fill(null),
     details: { name: "", email: "", role: "", companySize: "", newsletter: false },
+    emailState: "idle",
+    token: "",
   };
 }
 
@@ -144,45 +55,17 @@ function loadState(): SavedState {
     const base = emptyState();
     return {
       screen: parsed.screen ?? base.screen,
-      qi: typeof parsed.qi === "number" ? Math.min(parsed.qi, QUESTIONS.length - 1) : 0,
+      qi: typeof parsed.qi === "number" ? Math.min(parsed.qi, CHECK_QUESTIONS.length - 1) : 0,
       answers: Array.isArray(parsed.answers)
-        ? QUESTIONS.map((_, i) => (parsed.answers?.[i] as Status | null) ?? null)
+        ? CHECK_QUESTIONS.map((_, i) => (parsed.answers?.[i] as CheckStatus | null) ?? null)
         : base.answers,
       details: { ...base.details, ...(parsed.details ?? {}) },
+      emailState: parsed.emailState ?? base.emailState,
+      token: typeof parsed.token === "string" ? parsed.token : "",
     };
   } catch {
     return emptyState();
   }
-}
-
-function scoreResult(answers: (Status | null)[]): 1 | 2 | 3 {
-  const counts = { Confirmed: 0, Inferred: 0, Unknown: 0 };
-  for (const a of answers) if (a) counts[a] += 1;
-  if (counts.Unknown >= 5) return 1;
-  if (counts.Confirmed >= 7) return 3;
-  return 2;
-}
-
-function Chip({ status }: { status: Status }) {
-  if (status === "Confirmed") {
-    return (
-      <span className="inline-block rounded-full bg-navy px-3 py-1 text-xs font-semibold text-navy-foreground">
-        Confirmed
-      </span>
-    );
-  }
-  if (status === "Inferred") {
-    return (
-      <span className="inline-block rounded-full border border-navy/50 px-3 py-1 text-xs font-semibold text-foreground">
-        Inferred
-      </span>
-    );
-  }
-  return (
-    <span className="inline-block rounded-full border border-dashed border-muted-foreground/60 px-3 py-1 text-xs font-semibold text-muted-foreground">
-      Unknown
-    </span>
-  );
 }
 
 const inputClass =
@@ -195,6 +78,8 @@ export function ExposureCheck() {
   const [state, setState] = useState<SavedState>(emptyState);
   const [restored, setRestored] = useState(false);
   const [detailsError, setDetailsError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     setState(loadState());
@@ -210,20 +95,7 @@ export function ExposureCheck() {
     }
   }, [state, restored]);
 
-  const counts = useMemo(() => {
-    const c = { Confirmed: 0, Inferred: 0, Unknown: 0 };
-    for (const a of state.answers) if (a) c[a] += 1;
-    return c;
-  }, [state.answers]);
-
-  const resultId = useMemo(() => scoreResult(state.answers), [state.answers]);
-
-  const firstSteps = useMemo(() => {
-    const ordered = STEP_ORDER.map((n) => n - 1).filter((i) => state.answers[i] !== "Confirmed");
-    return ordered.slice(0, 3).map((i) => QUESTIONS[i].nextStep);
-  }, [state.answers]);
-
-  const setAnswer = (status: Status) => {
+  const setAnswer = (status: CheckStatus) => {
     setState((s) => {
       const answers = [...s.answers];
       answers[s.qi] = status;
@@ -233,7 +105,7 @@ export function ExposureCheck() {
 
   const goNext = () => {
     setState((s) =>
-      s.qi < QUESTIONS.length - 1
+      s.qi < CHECK_QUESTIONS.length - 1
         ? { ...s, qi: s.qi + 1 }
         : { ...s, screen: "details" },
     );
@@ -245,7 +117,7 @@ export function ExposureCheck() {
     );
   };
 
-  const submitDetails = (e: React.FormEvent) => {
+  const submitDetails = async (e: React.FormEvent) => {
     e.preventDefault();
     const { name, email, role } = state.details;
     if (!name.trim() || !role) {
@@ -257,7 +129,35 @@ export function ExposureCheck() {
       return;
     }
     setDetailsError("");
-    setState((s) => ({ ...s, screen: "result" }));
+    setSubmitting(true);
+    // The result is computed on screen regardless; the submit only stores the
+    // completion and emails it. A failed submit never blocks the result.
+    let emailState: "sent" | "failed" = "failed";
+    let token = "";
+    try {
+      const res = await fetch(SUBMIT_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          role,
+          companySize: state.details.companySize,
+          newsletter: state.details.newsletter,
+          answers: state.answers,
+          website: honeypot,
+        }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { token?: string; emailSent?: boolean };
+        token = typeof data.token === "string" ? data.token : "";
+        emailState = data.emailSent ? "sent" : "failed";
+      }
+    } catch {
+      emailState = "failed";
+    }
+    setSubmitting(false);
+    setState((s) => ({ ...s, screen: "result", emailState, token }));
   };
 
   const restart = () => {
@@ -295,7 +195,7 @@ export function ExposureCheck() {
           <>
             <div className="flex items-center justify-between gap-4">
               <p className="text-sm font-semibold text-muted-foreground" aria-live="polite">
-                {state.qi + 1} of {QUESTIONS.length}
+                {state.qi + 1} of {CHECK_QUESTIONS.length}
               </p>
               <button
                 type="button"
@@ -310,22 +210,22 @@ export function ExposureCheck() {
               role="progressbar"
               aria-valuenow={state.qi + 1}
               aria-valuemin={1}
-              aria-valuemax={QUESTIONS.length}
-              aria-label={`Question ${state.qi + 1} of ${QUESTIONS.length}`}
+              aria-valuemax={CHECK_QUESTIONS.length}
+              aria-label={`Question ${state.qi + 1} of ${CHECK_QUESTIONS.length}`}
             >
               <div
                 className="h-full rounded-full bg-gold transition-all"
-                style={{ width: `${((state.qi + 1) / QUESTIONS.length) * 100}%` }}
+                style={{ width: `${((state.qi + 1) / CHECK_QUESTIONS.length) * 100}%` }}
               />
             </div>
-            <p className="eyebrow mt-8">{QUESTIONS[state.qi].area}</p>
+            <p className="eyebrow mt-8">{CHECK_QUESTIONS[state.qi].area}</p>
             <h1 className="mt-3 text-2xl font-bold leading-snug sm:text-3xl">
-              {QUESTIONS[state.qi].question}
+              {CHECK_QUESTIONS[state.qi].question}
             </h1>
             <fieldset className="mt-8">
-              <legend className="sr-only">{QUESTIONS[state.qi].question}</legend>
+              <legend className="sr-only">{CHECK_QUESTIONS[state.qi].question}</legend>
               <div className="space-y-3">
-                {OPTIONS.map((option) => {
+                {CHECK_OPTIONS.map((option) => {
                   const selected = state.answers[state.qi] === option.status;
                   return (
                     <label
@@ -364,7 +264,7 @@ export function ExposureCheck() {
                 disabled={state.answers[state.qi] === null}
                 className="rounded-md bg-gold px-6 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {state.qi === QUESTIONS.length - 1 ? "Continue" : "Next"}
+                {state.qi === CHECK_QUESTIONS.length - 1 ? "Continue" : "Next"}
               </button>
             </div>
           </>
@@ -469,6 +369,18 @@ export function ExposureCheck() {
                 />
                 Also send me short notes on AI governance for boards, about twice a month.
               </label>
+              {/* Honeypot: left empty by people, filled by bots. */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="check-website">Website</label>
+                <input
+                  id="check-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               {detailsError && (
                 <p className="text-sm font-medium text-red-700" role="alert">
                   {detailsError}
@@ -476,9 +388,10 @@ export function ExposureCheck() {
               )}
               <button
                 type="submit"
-                className="rounded-md bg-gold px-6 py-3.5 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
+                disabled={submitting}
+                className="rounded-md bg-gold px-6 py-3.5 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Show my result
+                {submitting ? "Sending your result…" : "Show my result"}
               </button>
               <p className="text-sm text-muted-foreground">
                 Used to send your result. See the{" "}
@@ -489,7 +402,7 @@ export function ExposureCheck() {
               </p>
               <button
                 type="button"
-                onClick={() => setState((s) => ({ ...s, screen: "q", qi: QUESTIONS.length - 1 }))}
+                onClick={() => setState((s) => ({ ...s, screen: "q", qi: CHECK_QUESTIONS.length - 1 }))}
                 className="text-sm font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground"
               >
                 &larr; Back to questions
@@ -500,75 +413,29 @@ export function ExposureCheck() {
 
         {state.screen === "result" && (
           <>
-            <p className="eyebrow">Your result</p>
-            <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
-              {RESULTS[resultId].headline}
-            </h1>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              {RESULTS[resultId].text}
-            </p>
-            <p className="mt-4 text-sm font-semibold">
-              Confirmed: {counts.Confirmed} · Inferred: {counts.Inferred} · Unknown:{" "}
-              {counts.Unknown}
-            </p>
-
-            <h2 className="mt-12 text-xl font-bold">Your answers</h2>
-            <ol className="mt-5 space-y-3">
-              {QUESTIONS.map((q, i) => (
-                <li
-                  key={q.area}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-5 py-4"
-                >
-                  <span className="text-sm font-semibold">{q.area}</span>
-                  {state.answers[i] ? (
-                    <Chip status={state.answers[i] as Status} />
-                  ) : (
-                    <span className="text-sm text-muted-foreground">Not answered</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-
-            <h2 className="mt-12 text-xl font-bold">Your first three steps</h2>
-            {firstSteps.length > 0 ? (
-              <ol className="mt-5 list-decimal space-y-3 pl-6 leading-relaxed text-muted-foreground marker:font-semibold marker:text-foreground">
-                {firstSteps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-            ) : (
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                Nothing to fix first. Check that each answer is still current.
+            {state.emailState === "sent" && (
+              <p className="mb-8 rounded-lg border border-gold/50 bg-gold/10 px-5 py-4 text-sm leading-relaxed">
+                Your result was emailed to {state.details.email}.{" "}
+                {state.token && (
+                  <>
+                    Your saved result is here:{" "}
+                    <a
+                      href={`/check/result/${state.token}`}
+                      className="font-medium underline underline-offset-2"
+                    >
+                      virtumindsadvisory.com/check/result/{state.token.slice(0, 8)}…
+                    </a>
+                  </>
+                )}
               </p>
             )}
-
-            <p className="mt-10 border-l-2 border-gold pl-5 leading-relaxed text-muted-foreground">
-              This check is based on your own answers. It shows what you could evidence, not
-              whether your controls work.
-            </p>
-
-            <div className="mt-10 rounded-lg bg-navy-deep p-8 text-navy-foreground">
-              <h2 className="text-2xl font-bold">
-                Want to work through these with your leadership team?
-              </h2>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a
-                  href={INTRODUCTORY_CONVERSATION_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md bg-gold px-6 py-3.5 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
-                >
-                  Book a 30-minute conversation
-                </a>
-                <a
-                  href="/seven-questions-every-director-should-ask-about-ai.pdf"
-                  className="text-sm font-medium text-gold underline underline-offset-2 hover:opacity-90"
-                >
-                  Download the director&rsquo;s checklist (PDF)
-                </a>
-              </div>
-            </div>
-
+            {state.emailState === "failed" && (
+              <p className="mb-8 rounded-lg border border-border bg-card px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                We couldn&rsquo;t email your result — it is shown below, and you can download the
+                checklist from the same page.
+              </p>
+            )}
+            <CheckResult answers={state.answers} />
             <button
               type="button"
               onClick={restart}
