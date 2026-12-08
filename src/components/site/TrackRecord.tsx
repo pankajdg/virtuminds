@@ -1,7 +1,7 @@
-import board from "@/assets/case-board.jpg";
-import datacenter from "@/assets/case-datacenter.jpg";
-import soc from "@/assets/case-soc.jpg";
-import tower from "@/assets/case-tower.jpg";
+import board from "@/assets/case-board-hires.webp";
+import datacenter from "@/assets/case-datacenter-hires.webp";
+import soc from "@/assets/case-soc-hires.webp";
+import tower from "@/assets/case-tower-hires.webp";
 
 const records = [
   {
@@ -53,8 +53,8 @@ export function TrackRecord({ framingLine }: { framingLine?: string }) {
                 <img
                   src={record.image}
                   alt={record.headline}
-                  width={1024}
-                  height={768}
+                  width={1200}
+                  height={900}
                   loading="lazy"
                   className="h-72 w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105"
                 />
