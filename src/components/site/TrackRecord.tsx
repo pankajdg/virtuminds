@@ -56,9 +56,9 @@ export function TrackRecord({ framingLine }: { framingLine?: string }) {
                   width={1200}
                   height={900}
                   loading="lazy"
-                  className="h-72 w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105"
+                  className="h-72 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent p-7 text-navy-foreground">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent p-7 text-navy-foreground">
                   <h3 className="text-lg font-semibold">{record.headline}</h3>
                   <p className="mt-1 font-display text-xl font-bold text-gold sm:text-2xl">
                     {record.result}
