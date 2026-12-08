@@ -48,7 +48,7 @@ export function BriefingDeliverable() {
         <h2 className="text-3xl font-bold sm:text-4xl">What you walk away with</h2>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Every Readiness Briefing ends with a one-page AI exposure map — what we confirmed,
-          what&rsquo;s inferred, and what we still don&rsquo;t know. We build it from your AI/SaaS
+          what&rsquo;s inferred, and what we still don&rsquo;t know. I build it from your AI/SaaS
           inventory — your answers and documents, not technical testing. Below is an illustrative
           example, not a real client.
         </p>
