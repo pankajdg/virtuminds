@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FloatingNav } from "@/components/site/FloatingNav";
 import { About } from "@/components/site/About";
+import { Speaking } from "@/components/site/Speaking";
 import { TrustStrip } from "@/components/site/TrustStrip";
 import { TrackRecord } from "@/components/site/TrackRecord";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -46,6 +47,7 @@ function AboutPage() {
       </section>
       <TrustStrip />
       <About />
+      <Speaking />
       <TrackRecord />
       <CtaBand />
       <Footer />

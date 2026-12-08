@@ -5,6 +5,7 @@ import { TrustStrip } from "@/components/site/TrustStrip";
 import { WhyNow } from "@/components/site/WhyNow";
 import { PointOfView } from "@/components/site/PointOfView";
 import { About } from "@/components/site/About";
+import { Speaking } from "@/components/site/Speaking";
 import { TrackRecord } from "@/components/site/TrackRecord";
 import { Testimonials } from "@/components/site/Testimonials";
 import { ServicesGrid } from "@/components/site/ServicesGrid";
@@ -50,6 +51,7 @@ function Index() {
       <ServicesGrid />
       <PointOfView />
       <About />
+      <Speaking />
       <TrackRecord framingLine="Results that transfer. Each engagement below built the operating discipline behind Virtuminds' AI governance work — measured in outcomes, not years." />
       <Testimonials />
       <BriefingDeliverable />
