@@ -8,28 +8,7 @@ import {
   type CheckStatus,
 } from "@/lib/check-data";
 import { INTRODUCTORY_CONVERSATION_URL } from "@/lib/site";
-
-function Chip({ status }: { status: CheckStatus }) {
-  if (status === "Confirmed") {
-    return (
-      <span className="inline-block rounded-full bg-navy px-3 py-1 text-xs font-semibold text-navy-foreground">
-        Confirmed
-      </span>
-    );
-  }
-  if (status === "Inferred") {
-    return (
-      <span className="inline-block rounded-full border border-navy/50 px-3 py-1 text-xs font-semibold text-foreground">
-        Inferred
-      </span>
-    );
-  }
-  return (
-    <span className="inline-block rounded-full border border-dashed border-muted-foreground/60 px-3 py-1 text-xs font-semibold text-muted-foreground">
-      Unknown
-    </span>
-  );
-}
+import { StatusChip } from "@/components/site/StatusChip";
 
 /** The result screen for the AI exposure check, shared by /check and the
  *  emailed result link (/check/result/$token) so the two can never drift. */
@@ -58,7 +37,7 @@ export function CheckResult({ answers }: { answers: (CheckStatus | null)[] }) {
           >
             <span className="text-sm font-semibold">{q.area}</span>
             {answers[i] ? (
-              <Chip status={answers[i] as CheckStatus} />
+              <StatusChip status={answers[i] as CheckStatus} />
             ) : (
               <span className="text-sm text-muted-foreground">Not answered</span>
             )}

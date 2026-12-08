@@ -1,9 +1,15 @@
 import { BRAND, CONTACT_EMAIL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 import logoWhite from "@/assets/virtuminds-logo-white.png";
+import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 
 export function Footer() {
   return (
     <footer className="bg-navy-deep py-12 text-navy-foreground">
+      <div className="section-shell mb-10 border-b border-white/10 pb-10">
+        <div className="max-w-xl">
+          <NewsletterSignup onDark source="footer" />
+        </div>
+      </div>
       <div className="section-shell flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <img src={logoWhite} alt={`${BRAND} logo`} className="h-12 w-auto" />
@@ -34,6 +40,12 @@ export function Footer() {
             LinkedIn
           </a>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <a href="/#contact" className="hover:text-gold">
+              Contact
+            </a>
+            <span className="text-navy-foreground/30" aria-hidden="true">
+              ·
+            </span>
             <a href="/privacy" className="hover:text-gold">
               Privacy
             </a>

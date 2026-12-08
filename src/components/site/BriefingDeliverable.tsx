@@ -1,37 +1,31 @@
 import { cn } from "@/lib/utils";
-
-type Status = "CONFIRMED" | "INFERRED" | "UNKNOWN";
-
-const statusChip: Record<Status, string> = {
-  CONFIRMED: "bg-gold text-gold-foreground",
-  INFERRED: "border border-gold/50 text-gold",
-  UNKNOWN: "border border-white/25 text-navy-foreground/60",
-};
+import { StatusChip } from "@/components/site/StatusChip";
+import type { CheckStatus } from "@/lib/check-data";
 
 const findings: {
   title: string;
-  status?: Status;
+  status?: CheckStatus;
   body: string;
   action?: boolean;
 }[] = [
   {
     title: "Shadow AI",
-    status: "CONFIRMED",
+    status: "Confirmed",
     body: "14 unsanctioned AI tools reported across 3 business units, including 2 with access to customer PII.",
   },
   {
     title: "Third-party & model risk",
-    status: "INFERRED",
+    status: "Inferred",
     body: "Vendor contracts for 6 of 11 AI-enabled SaaS tools lack data-retention and model-training clauses.",
   },
   {
     title: "Data leakage paths",
-    status: "INFERRED",
+    status: "Inferred",
     body: "Code and customer records likely reaching external LLMs through browser extensions, based on questionnaire answers and security review notes.",
   },
   {
     title: "Governance gaps",
-    status: "UNKNOWN",
+    status: "Unknown",
     body: "No inventory of AI models in production; ownership unclear for 2 customer-facing pilots.",
   },
   {
@@ -79,16 +73,7 @@ export function BriefingDeliverable() {
                     </span>
                     {finding.title}
                   </h4>
-                  {finding.status ? (
-                    <span
-                      className={cn(
-                        "rounded-sm px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em]",
-                        statusChip[finding.status],
-                      )}
-                    >
-                      {finding.status.toLowerCase()}
-                    </span>
-                  ) : null}
+                  {finding.status ? <StatusChip status={finding.status} onDark /> : null}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-navy-foreground/75">
                   {finding.body}
@@ -98,9 +83,18 @@ export function BriefingDeliverable() {
           </ol>
         </figure>
 
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">Honesty, not false precision:</span> every
-          finding is labeled confirmed, inferred, or unknown.
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">Honesty, not false precision.</span>{" "}
+          Confirmed = shown evidence. Inferred = believed, not shown. Unknown = nobody could
+          say.
+        </p>
+        <p className="mt-4 text-center text-sm">
+          <a
+            href="/services#readiness-briefing"
+            className="font-medium text-gold underline-offset-2 hover:underline"
+          >
+            This map is the deliverable of the AI Governance Readiness Briefing &rarr;
+          </a>
         </p>
       </div>
     </section>

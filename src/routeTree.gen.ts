@@ -16,6 +16,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as NewsletterStatusRouteImport } from './routes/newsletter.$status'
 import { Route as CheckResultTokenRouteImport } from './routes/check/result.$token'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterStatusRoute = NewsletterStatusRouteImport.update({
+  id: '/newsletter/$status',
+  path: '/newsletter/$status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckResultTokenRoute = CheckResultTokenRouteImport.update({
   id: '/result/$token',
   path: '/result/$token',
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/newsletter/$status': typeof NewsletterStatusRoute
   '/check/result/$token': typeof CheckResultTokenRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/newsletter/$status': typeof NewsletterStatusRoute
   '/check/result/$token': typeof CheckResultTokenRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
+  '/newsletter/$status': typeof NewsletterStatusRoute
   '/check/result/$token': typeof CheckResultTokenRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/newsletter/$status'
     | '/check/result/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/newsletter/$status'
     | '/check/result/$token'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/services'
     | '/terms'
+    | '/newsletter/$status'
     | '/check/result/$token'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
+  NewsletterStatusRoute: typeof NewsletterStatusRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/$status': {
+      id: '/newsletter/$status'
+      path: '/newsletter/$status'
+      fullPath: '/newsletter/$status'
+      preLoaderRoute: typeof NewsletterStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/check/result/$token': {
       id: '/check/result/$token'
       path: '/result/$token'
@@ -212,6 +232,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,
+  NewsletterStatusRoute: NewsletterStatusRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

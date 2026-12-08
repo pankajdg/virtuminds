@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FloatingNav } from "@/components/site/FloatingNav";
 import { Footer } from "@/components/site/Footer";
+import { NewsletterSignup } from "@/components/site/NewsletterSignup";
 import { INTRODUCTORY_CONVERSATION_URL, LINKEDIN_URL } from "@/lib/site";
 
 const TITLE = "Insights — AI Governance for Boards | Virtuminds";
@@ -92,6 +93,29 @@ function InsightsPage() {
             Insights for boards and executive teams
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-navy-foreground/80">{DESC}</p>
+        </div>
+      </section>
+
+
+      <section className="border-b border-border bg-secondary py-14">
+        <div className="section-shell grid max-w-5xl gap-10 lg:grid-cols-2">
+          <div className="rounded-lg border border-border bg-card p-6 lg:p-8">
+            <p className="eyebrow">Featured</p>
+            <h2 className="mt-3 text-2xl font-bold">Questions every director should ask about AI</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              The seven questions from the piece below, as a two-page checklist you can take
+              into the boardroom.
+            </p>
+            <a
+              href="/seven-questions-every-director-should-ask-about-ai.pdf"
+              className="mt-5 inline-flex rounded-md bg-gold px-5 py-3 text-sm font-semibold text-gold-foreground transition-opacity hover:opacity-90"
+            >
+              Download the director&rsquo;s checklist (PDF)
+            </a>
+          </div>
+          <div className="rounded-lg border border-border bg-card p-6 lg:p-8">
+            <NewsletterSignup source="insights" />
+          </div>
         </div>
       </section>
 

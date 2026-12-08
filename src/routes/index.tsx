@@ -12,6 +12,7 @@ import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { BriefingDeliverable } from "@/components/site/BriefingDeliverable";
 import { LatestBriefs } from "@/components/site/LatestBriefs";
 import { CtaBand } from "@/components/site/CtaBand";
+import { ContactForm } from "@/components/site/ContactForm";
 import { Footer } from "@/components/site/Footer";
 
 export const Route = createFileRoute("/")({
@@ -57,6 +58,7 @@ function Index() {
       <BriefingDeliverable />
       <LatestBriefs />
       <CtaBand />
+      <ContactForm />
       <Footer />
     </main>
   );

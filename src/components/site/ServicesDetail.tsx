@@ -2,6 +2,7 @@ import { ClipboardCheck, Users, Briefcase } from "lucide-react";
 
 const services = [
   {
+    id: "readiness-briefing",
     icon: ClipboardCheck,
     title: "AI Governance Readiness Briefing",
     rows: [
@@ -25,6 +26,7 @@ const services = [
     },
   },
   {
+    id: "board-executive-advisory",
     icon: Users,
     title: "Board & Executive Advisory",
     rows: [
@@ -48,6 +50,7 @@ const services = [
     },
   },
   {
+    id: "ai-risk-due-diligence",
     icon: Briefcase,
     title: "AI Risk Due Diligence",
     rows: [
@@ -99,7 +102,8 @@ export function ServicesDetail() {
           {services.map((service) => (
             <article
               key={service.title}
-              className="rounded-lg border border-border bg-card p-6 lg:p-10"
+              id={service.id}
+              className="scroll-mt-28 rounded-lg border border-border bg-card p-6 lg:p-10"
             >
               <div className="flex items-center gap-3">
                 <service.icon className="h-6 w-6 shrink-0 text-gold" aria-hidden="true" />

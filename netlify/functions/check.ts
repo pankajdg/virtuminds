@@ -22,7 +22,7 @@
 import type { Handler, HandlerEvent } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import {
   CHECK_QUESTIONS,
   CHECK_RESULTS,
@@ -162,6 +162,29 @@ async function handlePost(event: HandlerEvent) {
   const token = randomBytes(24).toString("hex");
   const store = getStore({ name: STORE_NAME, consistency: "strong" });
   await store.setJSON(token, completion);
+
+  // The newsletter checkbox is explicit consent, so it writes a confirmed
+  // record straight to the newsletter store (see newsletter.ts).
+  if (completion.newsletter) {
+    try {
+      const newsletterStore = getStore({ name: "newsletter-signups", consistency: "strong" });
+      const key = createHash("sha256").update(email.toLowerCase()).digest("hex");
+      const existing = (await newsletterStore.get(key, { type: "json" })) as {
+        status?: string;
+      } | null;
+      if (existing?.status !== "confirmed") {
+        await newsletterStore.setJSON(key, {
+          email,
+          status: "confirmed",
+          source: "check",
+          date: completion.date,
+          token: randomBytes(24).toString("hex"),
+        });
+      }
+    } catch (err) {
+      console.error("check: newsletter signup failed", err);
+    }
+  }
 
   let emailSent = false;
   const smtpUser = process.env.ZOHO_SMTP_USER;
