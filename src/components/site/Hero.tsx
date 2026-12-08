@@ -1,5 +1,5 @@
 import hero from "@/assets/hero.jpg";
-import board from "@/assets/case-board.jpg";
+import board from "@/assets/hero-boardroom.webp";
 import { INTRODUCTORY_CONVERSATION_URL } from "@/lib/site";
 
 export function Hero() {
@@ -52,8 +52,8 @@ export function Hero() {
           <img
             src={board}
             alt="A board in session, reviewing AI oversight"
-            width={1024}
-            height={768}
+            width={1536}
+            height={1152}
             className="block aspect-[4/3] w-full object-cover"
           />
         </div>
