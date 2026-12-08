@@ -18,7 +18,17 @@ const blocks: { title: string; body: ReactNode }[] = [
           SanctumShield
         </a>
         , advising on the development and go-to-market of agent-governance solutions for the
-        mid-market.
+        mid-market, and Advisor to{" "}
+        <a
+          href="https://algedonic.ai"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2 hover:text-gold"
+        >
+          Algedonic
+        </a>
+        , advising on runtime enforcement of agent policy and verifiable evidence of agent
+        decisions.
       </>
     ),
   },

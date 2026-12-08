@@ -7,6 +7,7 @@ import wachovia from "@/assets/logos/wachovia.png";
 import aol from "@/assets/logos/aol.png";
 import constellation from "@/assets/logos/constellation.png";
 import sanctumshield from "@/assets/logos/sanctumshield.png";
+import algedonic from "@/assets/logos/algedonic.png";
 
 const logos = [
   { name: "Cisco", src: cisco },
@@ -18,6 +19,7 @@ const logos = [
   { name: "AOL", src: aol },
   { name: "Constellation Energy", src: constellation },
   { name: "SanctumShield", src: sanctumshield, chip: true },
+  { name: "Algedonic", src: algedonic, chip: true },
 ];
 
 export function TrustStrip() {
