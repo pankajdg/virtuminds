@@ -16,8 +16,11 @@ export default defineConfig({
   // `dist/` and the SSR handler to `.netlify/functions-internal/server`.
   // Lovable's own build pipeline still forces the Cloudflare preset, so
   // publishing from Lovable keeps working unchanged.
+  // Vercel builds the same repo as a click-through preview mirror; it needs
+  // the Vercel preset to emit `.vercel/output`. VERCEL=1 exists only in
+  // Vercel's build environment, so Netlify and local builds are unchanged.
   nitro: {
-    preset: "netlify",
+    preset: process.env.VERCEL ? "vercel" : "netlify",
   },
 });
 
