@@ -1,11 +1,11 @@
-import board from "@/assets/case-board-hires.webp";
+import compliance from "@/assets/case-compliance-hires.webp";
 import datacenter from "@/assets/case-datacenter-hires.webp";
 import soc from "@/assets/case-soc-hires.webp";
 import tower from "@/assets/case-tower-hires.webp";
 
 const records = [
   {
-    image: board,
+    image: compliance,
     headline: "A regulatory program, on deadline",
     result: "$150M program, zero missed deadlines",
     did: "I advised Intuit's leadership on its Money Transmission License program, centralizing reporting across Payments, Payroll, Invoicing and QuickBooks.",
