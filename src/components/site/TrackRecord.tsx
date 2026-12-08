@@ -13,14 +13,14 @@ const records = [
       "Regulators will expect AI oversight to be evidenced the same way, across every business unit.",
   },
   {
-    image: datacenter,
+    image: soc,
     headline: "An auto-approve default, closed",
     result: "3.5% cut in annual leased-asset spend",
     did: "IT was approving vendor late-return charges by default. I added return timestamping so those charges could be caught and rejected.",
     lesson: "Unsanctioned AI subscriptions are the new auto-approved default.",
   },
   {
-    image: soc,
+    image: datacenter,
     headline: "A platform that funded its own growth",
     result: "25 → 200+ internal teams in two years",
     did: "I built Cisco's Hadoop platform and a chargeback model that funded its own capacity expansion.",

@@ -1,5 +1,5 @@
 import hero from "@/assets/hero.jpg";
-import portrait from "@/assets/portrait.jpg";
+import board from "@/assets/case-board.jpg";
 import { INTRODUCTORY_CONVERSATION_URL } from "@/lib/site";
 
 export function Hero() {
@@ -48,13 +48,13 @@ export function Hero() {
             </a>
           </p>
         </div>
-        <div className="relative mx-auto w-full max-w-[260px] overflow-hidden rounded-lg shadow-2xl ring-2 ring-gold/60 sm:max-w-[300px] lg:mx-0 lg:max-w-[320px]">
+        <div className="relative mx-auto w-full max-w-[520px] overflow-hidden rounded-lg shadow-2xl ring-2 ring-gold/60">
           <img
-            src={portrait}
-            alt="Portrait of the Virtuminds founder and AI governance advisor"
-            width={928}
-            height={1230}
-            className="block h-auto w-full object-cover"
+            src={board}
+            alt="A board in session, reviewing AI oversight"
+            width={1024}
+            height={768}
+            className="block aspect-[4/3] w-full object-cover"
           />
         </div>
       </div>
