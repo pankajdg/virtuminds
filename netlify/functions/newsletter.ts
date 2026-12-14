@@ -14,7 +14,7 @@
 // Env vars: ZOHO_SMTP_USER, ZOHO_SMTP_PASS, CHECK_EXPORT_SECRET.
 
 import type { Handler, HandlerEvent } from "@netlify/functions";
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
 import { createHash, randomBytes } from "node:crypto";
 
@@ -211,6 +211,8 @@ async function handleGet(event: HandlerEvent) {
 }
 
 export const handler: Handler = async (event) => {
+  // v1 (Lambda-style) handlers must hand Blobs the runtime context.
+  connectLambda(event);
   try {
     if (event.httpMethod === "POST") return await handlePost(event);
     if (event.httpMethod === "GET") return await handleGet(event);

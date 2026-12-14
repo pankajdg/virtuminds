@@ -6,7 +6,7 @@
 // Env vars: ZOHO_SMTP_USER, ZOHO_SMTP_PASS (see netlify/functions/check.ts).
 
 import type { Handler, HandlerEvent } from "@netlify/functions";
-import { getStore } from "@netlify/blobs";
+import { connectLambda, getStore } from "@netlify/blobs";
 import nodemailer from "nodemailer";
 import { randomBytes } from "node:crypto";
 
@@ -148,6 +148,8 @@ async function handlePost(event: HandlerEvent) {
 }
 
 export const handler: Handler = async (event) => {
+  // v1 (Lambda-style) handlers must hand Blobs the runtime context.
+  connectLambda(event);
   try {
     if (event.httpMethod === "POST") return await handlePost(event);
     return json(405, { error: "Method not allowed." });
