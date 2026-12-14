@@ -109,6 +109,31 @@ export function BriefingDeliverable() {
             rest.
           </p>
         </div>
+
+        <div className="mx-auto mt-10 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
+            Track record
+          </p>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-card p-6">
+              <h3 className="text-base font-semibold">
+                Regulatory program, zero missed deadlines.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Advised Intuit&rsquo;s ~$150M Money Transmission License program, with no missed
+                regulatory deadlines across the program.
+              </p>
+            </div>
+            <div className="rounded-lg border border-border bg-card p-6">
+              <h3 className="text-base font-semibold">Accountability layer, not just policy.</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Eleven years running security programs at Cisco, including building the
+                measurement and accountability layer for its platform-as-a-service portfolio
+                &mdash; the evidence trail behind decisions, not just assurance they were made.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
