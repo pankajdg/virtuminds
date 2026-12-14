@@ -96,6 +96,19 @@ export function BriefingDeliverable() {
             This map is the deliverable of the AI Governance Readiness Briefing &rarr;
           </a>
         </p>
+
+        <div className="mx-auto mt-10 max-w-3xl rounded-lg border border-border border-l-2 border-l-gold bg-card p-6 lg:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-gold">
+            Real briefing result
+          </p>
+          <h3 className="mt-2 text-lg font-semibold">AI exposure mapped in one session.</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">
+            In a 90-minute Readiness Briefing, a life-sciences technology leader got an exposure
+            map built from their own AI and SaaS inventory: 123 AI uses, 68 with no approval
+            record. They moved users to approved tools for 27 and chose to replace or block the
+            rest.
+          </p>
+        </div>
       </div>
     </section>
   );
