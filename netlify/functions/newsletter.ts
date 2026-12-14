@@ -122,7 +122,7 @@ async function handlePost(event: HandlerEvent) {
     return json(400, { error: "Please add a valid email." });
   }
   const source = typeof b.source === "string" && b.source ? b.source : "website";
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME });
   const key = newsletterKey(email);
   const existing = (await store.get(key, { type: "json" })) as NewsletterRecord | null;
   if (existing?.status === "confirmed") {
@@ -147,7 +147,7 @@ async function handlePost(event: HandlerEvent) {
 }
 
 async function findByToken(token: string) {
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME });
   const { blobs } = await store.list();
   for (const blob of blobs) {
     const record = (await store.get(blob.key, { type: "json" })) as NewsletterRecord | null;
@@ -164,7 +164,7 @@ async function handleGet(event: HandlerEvent) {
     if (!secret || params.secret !== secret) {
       return { statusCode: 403, body: "Forbidden." };
     }
-    const store = getStore({ name: STORE_NAME, consistency: "strong" });
+    const store = getStore({ name: STORE_NAME });
     const { blobs } = await store.list();
     const rows = ["email,date,source"];
     for (const blob of blobs) {

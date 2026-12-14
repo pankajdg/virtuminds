@@ -160,14 +160,14 @@ async function handlePost(event: HandlerEvent) {
   };
 
   const token = randomBytes(24).toString("hex");
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME });
   await store.setJSON(token, completion);
 
   // The newsletter checkbox is explicit consent, so it writes a confirmed
   // record straight to the newsletter store (see newsletter.ts).
   if (completion.newsletter) {
     try {
-      const newsletterStore = getStore({ name: "newsletter-signups", consistency: "strong" });
+      const newsletterStore = getStore({ name: "newsletter-signups" });
       const key = createHash("sha256").update(email.toLowerCase()).digest("hex");
       const existing = (await newsletterStore.get(key, { type: "json" })) as {
         status?: string;
@@ -238,7 +238,7 @@ async function handleGet(event: HandlerEvent) {
     if (!secret || params.secret !== secret) {
       return { statusCode: 403, body: "Forbidden." };
     }
-    const store = getStore({ name: STORE_NAME, consistency: "strong" });
+    const store = getStore({ name: STORE_NAME });
     const { blobs } = await store.list();
     const rows: string[] = [
       "date,name,email,role,company_size,result,confirmed,inferred,unknown,newsletter",
@@ -277,7 +277,7 @@ async function handleGet(event: HandlerEvent) {
   if (!token || !/^[0-9a-f]{48}$/.test(token)) {
     return json(400, { error: "Missing or invalid token." });
   }
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME });
   const completion = (await store.get(token, { type: "json" })) as Completion | null;
   if (!completion) {
     return json(404, { error: "Result not found." });

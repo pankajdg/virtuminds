@@ -104,7 +104,7 @@ async function handlePost(event: HandlerEvent) {
     date: new Date().toISOString(),
   };
 
-  const store = getStore({ name: STORE_NAME, consistency: "strong" });
+  const store = getStore({ name: STORE_NAME });
   await store.setJSON(randomBytes(24).toString("hex"), record);
 
   let emailSent = false;
